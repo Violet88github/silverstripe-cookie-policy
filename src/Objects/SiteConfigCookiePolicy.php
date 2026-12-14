@@ -2,6 +2,7 @@
 
 namespace CookiePolicy\Objects;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldGroup;
@@ -10,11 +11,9 @@ use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\Tab;
 use SilverStripe\Forms\TextField;
-use SilverStripe\ORM\DataExtension;
 use SilverStripe\SiteConfig\SiteConfig;
-use TractorCow\Colorpicker\Forms\ColorField;
 
-class SiteConfigCookiePolicy extends DataExtension
+class SiteConfigCookiePolicy extends Extension
 {
     /**
      * @var array
@@ -77,7 +76,7 @@ class SiteConfigCookiePolicy extends DataExtension
                 ->setSource(SiteConfig::singleton()->dbObject('CookiePolicyPosition')->enumValues())
                 ->setTitle(_t('CookiePolicy.POSITION', "Position"))
                 ->setDescription('Default: top'),
-            HtmlEditorField::create("CookiePolicyDescription")
+            HTMLEditorField::create("CookiePolicyDescription")
                 ->setTitle(_t('CookiePolicy.DESCRIPTION', "Description"))
                 ->setDescription('Default: We use cookies on this website.')
                 ->setRows(10),

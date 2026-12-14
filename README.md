@@ -13,8 +13,8 @@ composer vendor-expose
 
 ## Requirements
 
-* silverstripe/admin: ^1.0
-* silverstripe/cms: ^4.0
-* silverstripe/framework: ^4.0
-* silverstripe/siteconfig: ^4.0
-* tractorcow/silverstripe-colorpicker: ^4@dev
+* silverstripe/framework: ^5.4 || ^6
+* silverstripe/admin: ^2.4 || ^3
+* silverstripe/cms: ^5.4 || ^6
+* silverstripe/siteconfig: ^5.4 || ^6
+* unclecheese/display-logic: ^3 || ^4

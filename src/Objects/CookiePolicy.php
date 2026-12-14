@@ -6,7 +6,6 @@ use SilverStripe\CMS\Controllers\ContentController;
 use SilverStripe\Control\Cookie;
 use SilverStripe\Core\Extension;
 use SilverStripe\SiteConfig\SiteConfig;
-use SilverStripe\View\ArrayData;
 use SilverStripe\View\Parsers\ShortcodeParser;
 use SilverStripe\View\Requirements;
 use SilverStripe\View\TemplateGlobalProvider;
@@ -28,7 +27,7 @@ class CookiePolicy extends Extension implements TemplateGlobalProvider
      */
     public function onBeforeInit()
     {
-        $this->siteConfig = $this->owner->SiteConfig();
+        $this->siteConfig = $this->getOwner()->SiteConfig();
 
         if (!$this->siteConfig || !$this->siteConfig->exists()) {
             $this->siteConfig = SiteConfig::current_site_config();
@@ -43,7 +42,7 @@ class CookiePolicy extends Extension implements TemplateGlobalProvider
     public function onAfterInit()
     {
         if ($this->includeCookiePolicyNotification) {
-            $cookiepolicyjssnippet = new ArrayData([
+            $cookiepolicyjssnippet = $this->getOwner()->customise([
                 'CookiePolicyButtonTitle'        => $this->siteConfig->CookiePolicyButtonTitle,
                 'CookiePolicyDeclineButtonTitle' => $this->siteConfig->CookiePolicyDeclineButtonTitle,
                 'CookiePolicyDescription'        => $this->siteConfig->CookiePolicyDescription,
@@ -51,7 +50,7 @@ class CookiePolicy extends Extension implements TemplateGlobalProvider
             ]);
 
             if ($this->siteConfig->CookiePolicyIncludeJquery) {
-                Requirements::javascript(THIRDPARTY_DIR.'/jquery/jquery.js');
+                Requirements::javascript('https://code.jquery.com/jquery-3.7.1.min.js');
             }
 
             // Cannot use javascriptTemplate(), as RAW2JS breaks json data...
