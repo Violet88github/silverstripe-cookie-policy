@@ -75,17 +75,17 @@ class SiteConfigCookiePolicy extends Extension
             DropdownField::create("CookiePolicyPosition")
                 ->setSource(SiteConfig::singleton()->dbObject('CookiePolicyPosition')->enumValues())
                 ->setTitle(_t('CookiePolicy.POSITION', "Position"))
-                ->setDescription('Default: top'),
+                ->setDescription('Default: bottom'),
             HTMLEditorField::create("CookiePolicyDescription")
                 ->setTitle(_t('CookiePolicy.DESCRIPTION', "Description"))
-                ->setDescription('Default: We use cookies on this website.')
+                ->setDescription('Default: This website uses cookies to ensure it functions properly and to analyse how it is used.')
                 ->setRows(10),
             TextField::create("CookiePolicyBgColor")
                 ->setTitle(_t('CookiePolicy.BGCOLOR', "Background Color"))
-                ->setDescription('Default: #CCC'),
+                ->setDescription('Default: #FFFFFF'),
             TextField::create("CookiePolicyTextColor")
                 ->setTitle(_t('CookiePolicy.TEXTCOLOR', "Text Color"))
-                ->setDescription('Default: #000'),
+                ->setDescription('Default: #1F2937'),
             TextField::create("CookiePolicyLeftPadding")
                 ->setTitle(_t('CookiePolicy.LEFTPADDING', "Left Padding"))
                 ->setDescription('Default: 0'),
@@ -100,36 +100,36 @@ class SiteConfigCookiePolicy extends Extension
             FieldGroup::create(
                 TextField::create("CookiePolicyButtonTitle")
                     ->setTitle(_t('CookiePolicy.BUTTONTITLE', "Accept Button Title"))
-                    ->setAttribute('placeholder', 'Default: I Agree')
+                    ->setAttribute('placeholder', 'Default: Accept')
                     ->setAttribute('style', 'width: 512px;'),
                 LiteralField::create('decline-separator', '<hr style="width: calc(100vw - 512px);border: none;margin: 0;">'),
                 TextField::create("CookiePolicyBtnColor")
                     ->setTitle(_t('CookiePolicy.BUTTONCOLOR', "Accept Button Color"))
-                    ->setAttribute('placeholder', 'Default: #000'),
+                    ->setAttribute('placeholder', 'Default: #111827'),
                 TextField::create("CookiePolicyBtnTextColor")
                     ->setTitle(_t('CookiePolicy.BUTTONTEXTCOLOR', "Accept Button Text Color"))
                     ->setAttribute('placeholder', 'Default: #FFF'),
                 TextField::create("CookiePolicyBtnHoverColor")
                     ->setTitle(_t('CookiePolicy.BUTTONHOVERCOLOR', "Accept Button Hover Color"))
-                    ->setAttribute('placeholder', 'Default: #AAA'),
+                    ->setAttribute('placeholder', 'Default: #374151'),
                 TextField::create("CookiePolicyBtnHoverTextColor")
                     ->setTitle(_t('CookiePolicy.BUTTONHOVERTEXTCOLOR', "Accept Button Hover Text Color"))
-                    ->setAttribute('placeholder', 'Default: #000')
+                    ->setAttribute('placeholder', 'Default: #FFFFFF')
             )->setTitle(_t('CookiePolicy.BUTTON', "Accept Button")),
 
             // Decline link/button
             FieldGroup::create(
                 TextField::create("CookiePolicyDeclineButtonTitle")
                     ->setTitle(_t('CookiePolicy.DECLINEBUTTONTITLE', "Decline Button Title"))
-                    ->setAttribute('placeholder', 'Default: I Disagree')
+                    ->setAttribute('placeholder', 'Default: Decline')
                     ->setAttribute('style', 'width: 512px;'),
                 LiteralField::create('decline-separator', '<hr style="width: calc(100vw - 512px);border: none;margin: 0;">'),
                 TextField::create("CookiePolicyDeclineBtnColor")
                     ->setTitle(_t('CookiePolicy.DECLINEBUTTONCOLOR', "Decline Button Color"))
-                    ->setAttribute('placeholder', 'Default: #000'),
+                    ->setAttribute('placeholder', 'Default: transparent'),
                 TextField::create("CookiePolicyDeclineBtnTextColor")
                     ->setTitle(_t('CookiePolicy.DECLINEBUTTONTEXTCOLOR', "Decline Button Text Color"))
-                    ->setAttribute('placeholder', 'Default: #FFF'),
+                    ->setAttribute('placeholder', 'Default: text color'),
                 TextField::create("CookiePolicyDeclineBtnHoverColor")
                     ->setTitle(_t('CookiePolicy.DECLINEBUTTONHOVERCOLOR', "Decline Button Hover Color"))
                     ->setAttribute('placeholder', 'Default: -'),

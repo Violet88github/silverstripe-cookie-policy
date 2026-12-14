@@ -27,7 +27,7 @@ require([
 '_resources/vendor/violet88/silverstripe-cookiepolicy/client/dist/js/jquery.cookie.min.js'
 ], function(cookie) {
 require([
-'_resources/vendor/violet88/silverstripe-cookiepolicy/client/dist/js/jquery.policy.min.js'
+'_resources/vendor/violet88/silverstripe-cookiepolicy/client/dist/js/jquery.policy.js'
 ], function (policy) {
 jQuery('body').cookieNotify($config.RAW);
 });
