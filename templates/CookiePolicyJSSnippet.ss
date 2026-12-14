@@ -34,7 +34,7 @@ jQuery('body').cookieNotify($config.RAW);
 });
 });
 } else {
-injectPolicyScript('_resources/vendor/violet88/silverstripe-cookiepolicy/client/dist/js/jquery.cookie.policy.min.js');
+injectPolicyScript('_resources/vendor/violet88/silverstripe-cookiepolicy/client/dist/js/jquery.cookie.policy.js');
 }
 }
 
