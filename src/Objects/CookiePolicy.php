@@ -4,6 +4,7 @@ namespace CookiePolicy\Objects;
 
 use SilverStripe\CMS\Controllers\ContentController;
 use SilverStripe\Control\Cookie;
+use SilverStripe\Core\Convert;
 use SilverStripe\Core\Extension;
 use SilverStripe\SiteConfig\SiteConfig;
 use SilverStripe\View\Parsers\ShortcodeParser;
@@ -50,7 +51,7 @@ class CookiePolicy extends Extension implements TemplateGlobalProvider
             ]);
 
             if ($this->siteConfig->CookiePolicyIncludeJquery) {
-                Requirements::javascript('https://code.jquery.com/jquery-3.7.1.min.js');
+                Requirements::javascript('violet88/silverstripe-cookiepolicy: client/dist/js/jquery-3.7.1.min.js');
             }
 
             // Cannot use javascriptTemplate(), as RAW2JS breaks json data...
@@ -151,9 +152,12 @@ class CookiePolicy extends Extension implements TemplateGlobalProvider
      */
     protected function includeGTM()
     {
+        $gtmCode = $this->validCode($this->siteConfig->CookiePolicyGTMCode, '/^GTM-[A-Z0-9]+$/i');
+        $gaCode = $this->validCode($this->siteConfig->CookiePolicyGAFallbackCode, '/^(G|UA|AW)-[A-Z0-9-]+$/i');
+
         if (self::accepted($this->siteConfig) &&
             $this->siteConfig->CookiePolicyIncludeGTM &&
-            $this->siteConfig->CookiePolicyGTMCode
+            $gtmCode
         ) {
             // Inject GTM script
             Requirements::insertHeadTags("
@@ -162,7 +166,7 @@ class CookiePolicy extends Extension implements TemplateGlobalProvider
                 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-                })(window,document,'script','dataLayer','".$this->siteConfig->CookiePolicyGTMCode."');</script>
+                })(window,document,'script','dataLayer','".Convert::raw2js($gtmCode)."');</script>
                 <!-- End Google Tag Manager -->
             ", 'GTMScript');
 
@@ -171,7 +175,7 @@ class CookiePolicy extends Extension implements TemplateGlobalProvider
             // We are simply assuming HTML5 is used nowaday so <noscript> is allowed in the head tag as well.
             Requirements::insertHeadTags('
                 <!-- Google Tag Manager (noscript) -->
-                <noscript><iframe src="https://www.googletagmanager.com/ns.html?id='.$this->siteConfig->CookiePolicyGTMCode.'"
+                <noscript><iframe src="https://www.googletagmanager.com/ns.html?id='.Convert::raw2att(urlencode($gtmCode)).'"
                 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <!-- End Google Tag Manager (noscript) -->
             ', "GTMNoScript");
@@ -179,20 +183,27 @@ class CookiePolicy extends Extension implements TemplateGlobalProvider
         // GA Fallback inject
         elseif(!self::accepted($this->siteConfig) &&
             $this->siteConfig->CookiePolicyIncludeGTM &&
-            $this->siteConfig->CookiePolicyGAFallbackCode
+            $gaCode
         ) {
             Requirements::insertHeadTags("
                 <!-- Global site tag (gtag.js) - Google Analytics -->
-                <script async src='https://www.googletagmanager.com/gtag/js?id=".$this->siteConfig->CookiePolicyGAFallbackCode."'></script>
+                <script async src='https://www.googletagmanager.com/gtag/js?id=".Convert::raw2att(urlencode($gaCode))."'></script>
                 <script>
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
                   gtag('js', new Date());
 
-                  gtag('config', '".$this->siteConfig->CookiePolicyGAFallbackCode."', { 'anonymize_ip': true });
+                  gtag('config', '".Convert::raw2js($gaCode)."', { 'anonymize_ip': true });
                 </script>
             ", "GTAFallbackScript");
         }
+    }
+
+    protected function validCode($code, $pattern)
+    {
+        $code = trim((string) $code);
+
+        return preg_match($pattern, $code) ? $code : null;
     }
 
     /**
